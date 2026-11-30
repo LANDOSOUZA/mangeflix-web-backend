@@ -64,3 +64,10 @@ mangeflixweb/   # configurações (settings, urls)
 usuarios/       # cadastro de usuários
 filmes/         # catálogo de filmes e favoritos
 ```
+
+## Publicação (AWS Lightsail)
+
+API publicada em **http://54.232.145.168/api/** (gunicorn na porta 8000 atrás do
+nginx), junto com o frontend: https://github.com/LANDOSOUZA/mangeflix-web-frontend.
+Segredos por variável de ambiente (`DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False`,
+`DJANGO_ALLOWED_HOSTS`), fora do repositório.
