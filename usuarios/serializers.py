@@ -40,3 +40,23 @@ class CadastroSerializer(serializers.ModelSerializer):
             email=dados_validados.get("email", ""),
             password=dados_validados["password"],
         )
+
+
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+
+
+class LoginSerializer(TokenObtainPairSerializer):
+    """Login que aceita o nome de usuário OU o e-mail.
+
+    A tela de login pede "Usuário ou e-mail", mas a view padrão do
+    Simple JWT só procura pelo username. Se o valor digitado não for um
+    username existente, procuramos um usuário com esse e-mail.
+    """
+
+    def validate(self, attrs):
+        login = attrs.get(self.username_field, "")
+        if not User.objects.filter(username=login).exists():
+            usuario = User.objects.filter(email__iexact=login).first()
+            if usuario:
+                attrs[self.username_field] = usuario.username
+        return super().validate(attrs)

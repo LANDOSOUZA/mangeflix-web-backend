@@ -62,3 +62,13 @@ class CadastroTests(APITestCase):
             format="json",
         )
         self.assertEqual(resposta.status_code, 401)
+
+    def test_login_com_email(self):
+        User.objects.create_user(username="fulano", email="fulano@teste.com", password="senha123")
+        resposta = self.client.post(
+            "/api/login/",
+            {"username": "fulano@teste.com", "password": "senha123"},
+            format="json",
+        )
+        self.assertEqual(resposta.status_code, 200)
+        self.assertIn("access", resposta.data)
