@@ -1,14 +1,23 @@
 from rest_framework import generics, permissions
 
+from .catalogo import sincronizar_filmes
 from .models import Favorito, Filme
 from .serializers import FavoritoSerializer, FilmeSerializer
 
 
 class FilmeListView(generics.ListAPIView):
-    """GET /api/filmes/ — lista o catálogo completo."""
+    """GET /api/filmes/ — lista o catálogo, vindo do JSON do professor.
 
-    queryset = Filme.objects.all().order_by("titulo")
+    Antes de listar, sincroniza o banco com o JSON de filmes do professor
+    (no máximo a cada poucos minutos). Os filmes ficam no banco porque os
+    favoritos precisam apontar para um filme com id.
+    """
+
     serializer_class = FilmeSerializer
+
+    def get_queryset(self):
+        sincronizar_filmes()
+        return Filme.objects.all().order_by("titulo")
 
 
 class FilmeDetailView(generics.RetrieveAPIView):

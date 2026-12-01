@@ -6,10 +6,13 @@ class Filme(models.Model):
     """Um filme do catálogo do MangeFlix."""
 
     titulo = models.CharField(max_length=200)
-    sinopse = models.TextField()
-    genero = models.CharField(max_length=100)
+    # O JSON do professor não traz sinopse nem gênero: ficam opcionais.
+    sinopse = models.TextField(blank=True, default="")
+    genero = models.CharField(max_length=100, blank=True, default="")
     ano_lancamento = models.PositiveIntegerField()
     imagem = models.URLField(max_length=500)
+    duracao = models.CharField(max_length=50, blank=True, default="")
+    nota = models.DecimalField(max_digits=3, decimal_places=1, null=True, blank=True)
 
     def __str__(self):
         return self.titulo

@@ -18,6 +18,8 @@ class FilmeSerializer(serializers.ModelSerializer):
             "genero",
             "ano_lancamento",
             "imagem",
+            "duracao",
+            "nota",
             "favoritado",
         ]
 

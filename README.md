@@ -8,7 +8,7 @@ consome.
 ## Funcionalidades
 
 - Cadastro e login de usuários (autenticação via JWT)
-- Catálogo de filmes (título, sinopse, gênero, ano de lançamento, imagem)
+- Catálogo de filmes consumido do JSON do professor: https://raw.githubusercontent.com/danielvieira95/DESM-2/master/filmes.json (nome, imagem, duração, ano de lançamento e nota)
 - Lista de favoritos por usuário (adicionar, listar e remover)
 
 ## Rotas da API
@@ -35,7 +35,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 python manage.py migrate
-python manage.py seed_filmes       # popula o banco com 12 filmes de exemplo
+python manage.py importar_filmes   # baixa os filmes do JSON do professor
 python manage.py createsuperuser   # opcional, para usar o /admin/
 
 python manage.py runserver
@@ -56,6 +56,15 @@ python manage.py test
 | `DJANGO_SECRET_KEY` | Chave secreta do Django (nunca deixar a chave padrão em produção) |
 | `DJANGO_DEBUG` | `False` em produção |
 | `DJANGO_ALLOWED_HOSTS` | Lista de hosts/IPs permitidos, separados por vírgula |
+| `FILMES_URL` | Endereço do JSON de filmes (padrão: o JSON do professor) |
+
+## Catálogo de filmes
+
+O `GET /api/filmes/` sincroniza o banco com o JSON do professor (no máximo a
+cada 5 minutos): cria e atualiza os filmes pelo nome e remove os que saíram da
+lista. Os filmes ficam no banco porque os favoritos apontam para o id do
+filme. Se o endereço estiver fora do ar, a API continua servindo o que já está
+no banco. Para importar na hora: `python manage.py importar_filmes`.
 
 ## Estrutura do projeto
 

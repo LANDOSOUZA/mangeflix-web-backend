@@ -168,3 +168,10 @@ SIMPLE_JWT = {
 # origem (o frontend Vue roda em outra porta, tipo localhost:5173).
 # Liberado geral só porque é ambiente de desenvolvimento/atividade de aula.
 CORS_ALLOW_ALL_ORIGINS = True
+
+# Catálogo de filmes: o app consome o JSON de referência do professor.
+FILMES_URL = os.environ.get(
+    "FILMES_URL",
+    "https://raw.githubusercontent.com/danielvieira95/DESM-2/master/filmes.json",
+)
+FILMES_SINCRONIZAR = os.environ.get("FILMES_SINCRONIZAR", "True") == "True"
